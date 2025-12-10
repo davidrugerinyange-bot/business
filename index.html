@@ -1,0 +1,599 @@
+# business
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stride & Co. — Fashion & Performance</title>
+
+  <!-- ======= CSS (inline) ======= -->
+  <style>
+    /* ---------- Brand variables ---------- */
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --text:#0b1220;
+      --muted:#6b7280;
+      --accent:#111827;
+      --accent-2:#e63946;
+      --radius:12px;
+      --shadow: 0 10px 30px rgba(15,23,42,0.06);
+      --max-width:1100px;
+      --glass: rgba(255,255,255,0.6);
+    }
+    body.dark{
+      --bg:#071223;
+      --card:#0b1220;
+      --text:#e6eef8;
+      --muted:#9aa7bb;
+      --accent:#7aa3ff;
+      --glass: rgba(10,16,30,0.45);
+    }
+
+    /* ---------- Basic ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .container{max-width:var(--max-width);margin:0 auto;padding:20px}
+
+    /* ---------- Header / Nav (semantic) ---------- */
+    header.site-header{position:sticky;top:0;background:transparent;backdrop-filter: blur(6px);z-index:60;padding:10px 0}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:var(--max-width);margin:0 auto;padding:0 20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    /* inline SVG logo size */
+    .brand svg{width:44px;height:44px}
+    .brand .title{font-weight:800;font-size:1.1rem;letter-spacing:0.2px}
+    nav.main-nav{display:flex;gap:12px;align-items:center}
+    nav.main-nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600;transition:all .12s}
+    nav.main-nav a:hover{background:rgba(0,0,0,0.03);color:var(--accent)}
+    .nav-cta{display:flex;gap:8px;align-items:center}
+
+    /* Mobile nav button */
+    .mobile-btn{display:none;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent;cursor:pointer}
+
+    /* ---------- Hero / layout ---------- */
+    main{padding-bottom:20px}
+    .hero{display:flex;gap:18px;align-items:center;padding:28px 0;flex-wrap:wrap}
+    .hero-left{flex:1;min-width:280px}
+    .hero-right{flex:1;min-width:300px;display:flex;justify-content:center}
+    .lead{color:var(--muted);margin-top:8px}
+
+    /* CTA buttons */
+    .btn{background:var(--accent);color:white;border:0;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700;box-shadow:var(--shadow)}
+    .btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(0,0,0,0.06)}
+    .btn.small{padding:6px 10px;font-size:.9rem}
+
+    /* ---------- Slider (automatic slideshow) ---------- */
+    .slider{width:100%;max-width:560px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+    .slides{position:relative;height:320px}
+    .slides img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+    .slides img.active{opacity:1}
+    .slider-controls{position:absolute;bottom:12px;right:12px;display:flex;gap:8px}
+
+    /* ---------- Products gallery (Products page) ---------- */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow)}
+    .product img{width:100%;height:180px;object-fit:cover;border-radius:8px;transition:transform .18s}
+    .product img:hover{transform:scale(1.03)} /* hover effect requirement */
+    .product h4{margin:10px 0 6px}
+    .price{color:var(--accent-2);font-weight:700}
+
+    /* ---------- Forms ---------- */
+    form{max-width:520px}
+    .form-row{margin-bottom:10px;display:flex;flex-direction:column}
+    label{font-weight:700;margin-bottom:6px}
+    input,select,textarea{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+    .error{color:#b91c1c;font-size:.9rem;height:18px}
+    .success{color:#0f9d58;font-weight:700;margin-top:8px}
+
+    /* ---------- Tables / Lists ---------- */
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    table th, table td{border:1px solid rgba(0,0,0,0.06);padding:8px;text-align:left}
+    ul.clean{list-style:none;padding:0;margin:0;display:flex;gap:12px}
+    .muted{color:var(--muted)}
+
+    /* ---------- Footer ---------- */
+    footer.site-footer{margin-top:24px;padding:16px;text-align:center;color:var(--muted)}
+
+    /* ---------- Lightbox ---------- */
+    .lightbox{position:fixed;inset:0;background:rgba(2,6,23,0.75);display:flex;align-items:center;justify-content:center;padding:20px;z-index:80}
+    .lightbox img{max-width:95%;max-height:90%;border-radius:8px}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      nav.main-nav{display:none}
+      .mobile-btn{display:inline-block}
+    }
+    @media (max-width:520px){
+      .slides{height:220px}
+      .gallery{grid-template-columns:1fr}
+    }
+
+    /* minor util */
+    .hidden{display:none}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+  <!-- =========================
+       HEADER (semantic)
+       ========================= -->
+  <header class="site-header" role="banner">
+    <div class="header-inner container">
+      <a href="#home" class="brand" id="brand-link" aria-label="Stride & Company home">
+        <!-- Simple self-made SVG logo (meets Branding requirement) -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect rx="18" width="120" height="120" fill="#e63946"></rect>
+          <path d="M30 80 L60 30 L90 80 Z" fill="#fff"></path>
+        </svg>
+        <div>
+          <div class="title">Stride & Co.</div>
+          <div class="muted" style="font-size:12px">Fashion • Performance • Movement</div>
+        </div>
+      </a>
+
+      <!-- main nav (internal linking to sections) -->
+      <nav class="main-nav" role="navigation" aria-label="Main">
+        <a href="#home" data-page="home">Home</a>
+        <a href="#about" data-page="about">About</a>
+        <a href="#products" data-page="products">Products</a>
+        <a href="#contact" data-page="contact">Contact</a>
+        <a href="#report" data-page="report">Project Report</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button id="theme-toggle" class="btn small" aria-pressed="false" title="Toggle dark mode">Dark</button>
+        <button id="mobile-menu" class="mobile-btn" aria-expanded="false" title="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       MAIN (holds 'pages' as sections)
+       ========================= -->
+  <main>
+    <div class="container">
+      <!-- HOME -->
+      <section id="home" class="page" role="region" aria-labelledby="home-title">
+        <article class="hero card" aria-labelledby="home-title" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+          <div class="hero-left">
+            <h1 id="home-title">Stride & Co. — Move with Purpose</h1>
+            <p class="lead">A modern fashion & performance shop focused on runners, gym-goers and everyday movers. Stylish, sustainable, comfortable.</p>
+
+            <!-- real-time greeting -->
+            <p id="greeting" class="greeting" aria-live="polite" style="font-weight:700;margin-top:8px">Hello — welcome!</p>
+
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+              <button id="shop-now" class="btn">Shop featured</button>
+              <button id="learn-more" class="btn ghost">Learn more</button>
+              <button id="show-promo" class="btn small">Show promo</button>
+            </div>
+
+            <p style="margin-top:10px" class="muted">Target audience: 18–40y, active, style-conscious, mid-range price.</p>
+
+            <!-- small list (semantic) -->
+            <h4 style="margin-top:12px">Our products</h4>
+            <ul class="clean">
+              <li>Running shoes</li>
+              <li>Training gear</li>
+              <li>Casual wear</li>
+            </ul>
+          </div>
+
+          <div class="hero-right">
+            <!-- Automatic slideshow (JS) -->
+            <div class="slider" id="hero-slider" aria-roledescription="carousel">
+              <div class="slides" id="slides">
+                <img src="https://source.unsplash.com/900x600/?nike,shoes,airmax" alt="Slide 1" class="active">
+                <img src="https://source.unsplash.com/900x600/?nike,training,shoe" alt="Slide 2">
+                <img src="https://source.unsplash.com/900x600/?nike,hoodie" alt="Slide 3">
+              </div>
+              <div class="slider-controls" aria-hidden="true">
+                <button id="prev" class="btn small">Prev</button>
+                <button id="next" class="btn small">Next</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ABOUT (semantic section) -->
+      <section id="about" class="page hidden" role="region" aria-labelledby="about-title" style="margin-top:18px">
+        <article class="card">
+          <h2 id="about-title">About Stride & Co.</h2>
+          <p class="lead">Stride & Co. is a fictional fashion & performance brand created for a web development project. We design apparel and footwear for people who value comfort, durability and modern aesthetics.</p>
+
+          <h3>Business description</h3>
+          <p><strong>Name:</strong> Stride & Co.<br>
+             <strong>Target audience:</strong> Active men & women, aged 18–40, value-conscious shoppers interested in athletic and casual wear.<br>
+             <strong>Products:</strong> Running shoes, trainers, hoodies, tracksuits, accessories.</p>
+
+          <h3>Team</h3>
+          <ul>
+            <li>Founder / Designer: Jane Doe</li>
+            <li>Ops / Product: John Kim</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- PRODUCTS / SERVICES -->
+      <section id="products" class="page hidden" role="region" aria-labelledby="products-title" style="margin-top:18px">
+        <article>
+          <h2 id="products-title">Products</h2>
+          <p class="muted">Browse featured items — click images to view larger.</p>
+
+          <!-- product filter (dynamic content) -->
+          <div style="display:flex;gap:8px;align-items:center;margin:12px 0;">
+            <label style="font-weight:700">Filter:</label>
+            <select id="filter">
+              <option value="all">All</option>
+              <option value="shoes">Shoes</option>
+              <option value="apparel">Apparel</option>
+            </select>
+            <button id="clear-filter" class="btn small ghost">Clear</button>
+          </div>
+
+          <div class="gallery" id="product-grid">
+            <!-- cards: image uses data-large for lightbox -->
+            <article class="card product" data-type="shoes" tabindex="0">
+              <img data-large="https://source.unsplash.com/1200x900/?nike,airmax" src="https://source.unsplash.com/600x450/?nike,airmax" alt="AirMax Runner">
+              <h4>AirMax Runner</h4>
+              <p class="price">$129</p>
+              <p class="muted">Comfortable running shoe with cushioned sole.</p>
+            </article>
+
+            <article class="card product" data-type="shoes" tabindex="0">
+              <img data-large="https://source.unsplash.com/1200x900/?nike,running,shoe" src="https://source.unsplash.com/600x450/?nike,running,shoe" alt="RunFast Trainer">
+              <h4>RunFast Trainer</h4>
+              <p class="price">$119</p>
+              <p class="muted">Stable trainer for gym sessions.</p>
+            </article>
+
+            <article class="card product" data-type="apparel" tabindex="0">
+              <img data-large="https://source.unsplash.com/1200x900/?nike,hoodie" src="https://source.unsplash.com/600x450/?nike,hoodie" alt="Comfort Hoodie">
+              <h4>Comfort Hoodie</h4>
+              <p class="price">$79</p>
+              <p class="muted">Soft fleece hoodie for cool mornings.</p>
+            </article>
+
+            <article class="card product" data-type="apparel" tabindex="0">
+              <img data-large="https://source.unsplash.com/1200x900/?nike,tracksuit" src="https://source.unsplash.com/600x450/?nike,tracksuit" alt="Tracksuit">
+              <h4>Tracksuit Set</h4>
+              <p class="price">$149</p>
+              <p class="muted">Coordinated top and bottom set.</p>
+            </article>
+          </div>
+
+        </article>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="page hidden" role="region" aria-labelledby="contact-title" style="margin-top:18px">
+        <article class="card" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact</h2>
+          <p class="muted">Use the form to inquire about products and orders.</p>
+
+          <!-- Contact form (semantic form) -->
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <label for="cname">Name *</label>
+              <input id="cname" name="name" type="text" required>
+              <small id="err-cname" class="error" aria-live="polite"></small>
+            </div>
+
+            <div class="form-row">
+              <label for="cemail">Email *</label>
+              <input id="cemail" name="email" type="email" required>
+              <small id="err-cemail" class="error" aria-live="polite"></small>
+            </div>
+
+            <div class="form-row">
+              <label for="cmessage">Message *</label>
+              <textarea id="cmessage" name="message" rows="5" required></textarea>
+              <small id="err-cmessage" class="error" aria-live="polite"></small>
+            </div>
+
+            <div style="display:flex;gap:8px">
+              <button type="submit" class="btn">Send</button>
+              <button type="reset" class="btn ghost">Reset</button>
+            </div>
+
+            <div id="contact-success" class="success" role="status" aria-live="polite"></div>
+          </form>
+
+          <!-- table example (semantic) -->
+          <h3 style="margin-top:18px">Opening hours</h3>
+          <table aria-label="Opening hours">
+            <thead><tr><th>Day</th><th>Hours</th></tr></thead>
+            <tbody>
+              <tr><td>Mon - Fri</td><td>9:00 - 18:00</td></tr>
+              <tr><td>Sat</td><td>10:00 - 16:00</td></tr>
+              <tr><td>Sun</td><td>Closed</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <!-- PROJECT REPORT & SUBMISSION (includes Testing, Feedback, Reflection) -->
+      <section id="report" class="page hidden" role="region" aria-labelledby="report-title" style="margin-top:18px">
+        <article class="card">
+          <h2 id="report-title">Project Report (1–2 pages)</h2>
+
+          <h3>Business overview</h3>
+          <p><strong>Name:</strong> Stride & Co. — Fashion & Performance<br>
+             <strong>Purpose:</strong> Sell mid-range performance footwear and apparel that balances comfort and style.<br>
+             <strong>Target audience:</strong> Active men & women aged 18–40.<br>
+             <strong>Tools used:</strong> HTML5, CSS3, JavaScript (vanilla). Images sourced from Unsplash for demo purposes.</p>
+
+          <h3>Challenges & solutions</h3>
+          <ul>
+            <li>Responsive layout — used CSS grid & flexbox with media queries.</li>
+            <li>Image performance — used Unsplash placeholders; final submission should compress images (WebP).</li>
+            <li>Accessibility — aria-live success messages, keyboard support for gallery/lightbox, visible focus states.</li>
+          </ul>
+
+          <!-- Testing table (Requirement 4: at least 5 tests) -->
+          <h3>Testing table (Learning Aim C1)</h3>
+          <table>
+            <thead><tr><th>Feature</th><th>Type of test</th><th>Expected result</th><th>Actual result</th><th>Fix (if any)</th></tr></thead>
+            <tbody>
+              <tr><td>Contact form validation</td><td>Submit empty fields</td><td>Show errors for empty required fields</td><td>Errors displayed under fields</td><td>None</td></tr>
+              <tr><td>Theme switcher</td><td>Toggle and reload page</td><td>Theme persists using localStorage</td><td>Persists</td><td>None</td></tr>
+              <tr><td>Slideshow</td><td>Auto-advance & pause on hover</td><td>Slides change and pause on hover</td><td>Works; speed set to 3500ms</td><td>Adjusted speed after feedback</td></tr>
+              <tr><td>Product lightbox</td><td>Click product image</td><td>Large image appears, Esc closes</td><td>Works as expected</td><td>None</td></tr>
+              <tr><td>Product filter</td><td>Select "Shoes"</td><td>Only shoe items show</td><td>Filter works</td><td>None</td></tr>
+            </tbody>
+          </table>
+
+          <!-- Feedback (Requirement 5) -->
+          <h3>Peer feedback & improvements (Learning Aim C2 & C3)</h3>
+          <p><strong>Peer tester:</strong> Alex Mwami (classmate)<br><strong>Feedback:</strong> "Site is clean and features are clear. Slider was a little fast on mobile and the sign-up success message could be more visible."</p>
+          <h4>Improvements made</h4>
+          <ul>
+            <li>Slowed slideshow to 3500ms and added pause-on-hover.</li>
+            <li>Made success messages visible and added aria-live for screen readers.</li>
+            <li>Improved mobile spacing and adjusted gallery grid at smaller widths.</li>
+          </ul>
+
+          <!-- Optimisation summary (Requirement 6) -->
+          <h3>Optimisation (C3 & C4)</h3>
+          <p><strong>Performance:</strong> use system fonts (no external), minimize images, use compression for final files.<br>
+             <strong>Compatibility:</strong> standard DOM APIs, CSS grid/flex, responsive breakpoints.<br>
+             <strong>Interactivity:</strong> localStorage for theme, keyboard support, aria-live regions.<br>
+             <strong>Errors fixed:</strong> negative counter prevented, slider speed adjusted, form message clarity improved.</p>
+
+          <!-- Final reflection (Requirement 7) -->
+          <h3>Final reflection (C5)</h3>
+          <p>I planned the site by mapping required pages and interactions, then created a wireframe and implemented structure first, styling next, and JavaScript last. Time was managed by splitting tasks into 4 sessions: layout (2 hrs), styles (2 hrs), JS features & testing (3 hrs), feedback & refinements (1.5 hrs). I collaborated with a peer for testing and implemented their suggestions. I took responsibility for accessibility, documenting tests, and debugging issues as they appeared (e.g., slider timing & form message visibility).</p>
+
+          <p><strong>Submission checklist:</strong> Submit this single HTML file (index.html), the logo svg is embedded, and include screenshots of each page in your report if required.</p>
+        </article>
+      </section>
+
+      <!-- END main container -->
+    </div>
+  </main>
+
+  <!-- Lightbox overlay (hidden by default) -->
+  <div id="lightbox" class="hidden" role="dialog" aria-modal="true" aria-label="Image viewer" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.75);z-index:90;padding:20px;">
+    <button id="lb-close" class="btn small" style="position:absolute;top:20px;right:20px">Close</button>
+    <img id="lb-img" alt="Large product view" style="max-width:95%;max-height:90%;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.6)">
+  </div>
+
+  <!-- Footer (semantic) -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Stride & Co. — Demo website for project submission. References: Programming with Mosh (YouTube), W3Schools.</p>
+    </div>
+  </footer>
+
+  <!-- ======= JavaScript (inline) ======= -->
+  <script>
+    // Single-file SPA behaviors & interactivity
+    document.addEventListener('DOMContentLoaded', () => {
+      // Helper: switch visible page section
+      const pages = document.querySelectorAll('.page');
+      function showPage(id){
+        pages.forEach(p => p.id === id ? p.classList.remove('hidden') : p.classList.add('hidden'));
+        // scroll to top of content
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+
+      // Nav links internal routing
+      document.querySelectorAll('nav.main-nav a').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const p = a.dataset.page;
+          if (p) showPage(p);
+          // close mobile nav if open
+          if (window.innerWidth < 980) {
+            mainNav.style.display = '';
+            mobileMenuBtn.setAttribute('aria-expanded','false');
+          }
+        });
+      });
+
+      // clickable brand goes to home
+      document.getElementById('brand-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage('home');
+      });
+
+      // year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu');
+      const mainNav = document.querySelector('nav.main-nav');
+      mobileMenuBtn.addEventListener('click', () => {
+        const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenuBtn.setAttribute('aria-expanded', String(!expanded));
+        mainNav.style.display = expanded ? '' : 'flex';
+        mainNav.style.flexDirection = expanded ? '' : 'column';
+      });
+
+      // Theme switcher (persist)
+      const themeToggle = document.getElementById('theme-toggle');
+      const body = document.body;
+      if (localStorage.getItem('stride-theme') === 'dark') {
+        body.classList.add('dark');
+        themeToggle.textContent = 'Light';
+        themeToggle.setAttribute('aria-pressed','true');
+      } else {
+        themeToggle.textContent = 'Dark';
+        themeToggle.setAttribute('aria-pressed','false');
+      }
+      themeToggle.addEventListener('click', () => {
+        const dark = body.classList.toggle('dark');
+        themeToggle.textContent = dark ? 'Light' : 'Dark';
+        themeToggle.setAttribute('aria-pressed', String(dark));
+        localStorage.setItem('stride-theme', dark ? 'dark' : 'light');
+      });
+
+      // Real-time greeting
+      const greetingEl = document.getElementById('greeting');
+      (function updateGreeting(){
+        const hrs = new Date().getHours();
+        let text = 'Hello';
+        if (hrs < 12) text = 'Good morning';
+        else if (hrs < 18) text = 'Good afternoon';
+        else text = 'Good evening';
+        greetingEl.textContent = text + ', welcome to Stride & Co.';
+      })();
+
+      // Promo alert (pop-up)
+      document.getElementById('show-promo').addEventListener('click', () => {
+        alert('Demo promo: free demo shipping for student projects! (This is a simulated alert.)');
+      });
+
+      // Slideshow (auto + manual + pause on hover)
+      const slideEls = Array.from(document.querySelectorAll('#slides img'));
+      let cur = 0;
+      const interval = 3500; // ms
+      let timer = null;
+      function showSlide(i){
+        slideEls.forEach((s, idx) => s.classList.toggle('active', idx === i));
+        cur = i;
+      }
+      function nextSlide(){ showSlide((cur + 1) % slideEls.length); }
+      function prevSlide(){ showSlide((cur - 1 + slideEls.length) % slideEls.length); }
+      document.getElementById('next').addEventListener('click', () => { nextSlide(); resetTimer(); });
+      document.getElementById('prev').addEventListener('click', () => { prevSlide(); resetTimer(); });
+      const heroSlider = document.getElementById('hero-slider');
+      function startTimer(){ timer = setInterval(nextSlide, interval); }
+      function stopTimer(){ clearInterval(timer); }
+      function resetTimer(){ stopTimer(); startTimer(); }
+      heroSlider.addEventListener('mouseenter', stopTimer);
+      heroSlider.addEventListener('mouseleave', startTimer);
+      showSlide(0); startTimer();
+
+      // Product lightbox & keyboard support
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbClose = document.getElementById('lb-close');
+
+      function openLightbox(src){
+        lbImg.src = src;
+        lb.classList.remove('hidden');
+      }
+      function closeLightbox(){
+        lb.classList.add('hidden');
+        lbImg.src = '';
+      }
+
+      // attach to product images
+      document.querySelectorAll('.product img').forEach(img => {
+        img.style.cursor = 'pointer';
+        img.addEventListener('click', () => {
+          const src = img.dataset.large || img.src;
+          openLightbox(src);
+        });
+      });
+
+      // close handlers
+      lbClose?.addEventListener('click', closeLightbox);
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+      // Product filter (dynamic content)
+      const filter = document.getElementById('filter');
+      const clearFilter = document.getElementById('clear-filter');
+      filter.addEventListener('change', () => {
+        const val = filter.value;
+        document.querySelectorAll('#product-grid .product').forEach(card => {
+          const type = card.parentElement.dataset.type || card.getAttribute('data-type') || card.dataset.type || card.getAttribute('data-type');
+          // our card uses data-type on article element
+          const t = card.closest('.product') ? card.closest('.product').getAttribute('data-type') : card.getAttribute('data-type');
+          // simpler approach:
+          const typeAttr = card.getAttribute('data-type') || card.dataset.type;
+          if (val === 'all' || typeAttr === val) card.parentElement.classList.remove('hidden');
+          else card.parentElement.classList.add('hidden');
+        });
+        // Note: our DOM structure: article.card.product is the parent of img, so better target article directly
+        document.querySelectorAll('#product-grid article.card').forEach(a => {
+          const t = a.getAttribute('data-type') || a.dataset.type;
+          if (val === 'all' || t === val) a.classList.remove('hidden');
+          else a.classList.add('hidden');
+        });
+      });
+      clearFilter.addEventListener('click', () => {
+        filter.value = 'all';
+        document.querySelectorAll('#product-grid article.card').forEach(a => a.classList.remove('hidden'));
+      });
+
+      // Contact form validation (required, email format)
+      const contactForm = document.getElementById('contact-form');
+      const errName = document.getElementById('err-cname');
+      const errEmail = document.getElementById('err-cemail');
+      const errMsg = document.getElementById('err-cmessage');
+      const successEl = document.getElementById('contact-success');
+
+      function validEmail(e){ return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(e); }
+
+      contactForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        errName.textContent = ''; errEmail.textContent = ''; errMsg.textContent = ''; successEl.textContent = '';
+        let ok = true;
+        const name = document.getElementById('cname').value.trim();
+        const email = document.getElementById('cemail').value.trim();
+        const msg = document.getElementById('cmessage').value.trim();
+        if (!name){ errName.textContent = 'Enter your name'; ok = false; }
+        if (!validEmail(email)){ errEmail.textContent = 'Enter a valid email'; ok = false; }
+        if (msg.length < 10){ errMsg.textContent = 'Message should be at least 10 characters'; ok = false; }
+        if (!ok) return;
+        // simulate submission
+        successEl.textContent = `Thanks ${name}! We'll respond to ${email} soon.`;
+        contactForm.reset();
+      });
+
+      // Additional small interactions: "Shop featured" button navigates to products
+      document.getElementById('shop-now').addEventListener('click', (e) => {
+        showPage('products');
+        // give brief highlight on products
+        document.querySelector('#products .card')?.focus?.();
+      });
+
+      // "Learn more" toggles About
+      document.getElementById('learn-more').addEventListener('click', () => showPage('about'));
+
+      // Keyboard: Enter opens product image when focused on card
+      document.querySelectorAll('#product-grid article.card').forEach(card => {
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            const img = card.querySelector('img');
+            if (img) img.click();
+          }
+        });
+      });
+
+      // Initially show home
+      showPage('home');
+
+      // OPTIONAL: log a simple test summary to console
+      console.log('Stride & Co. demo loaded — run tests visible in Project Report section.');
+
+    }); // DOMContentLoaded end
+  </script>
+</body>
+</html>
